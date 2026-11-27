@@ -1,0 +1,92 @@
+#progress-motion {
+  --pm-blue: var(--accent, #2857b8);
+  --pm-muted: #68717a;
+  --pm-line: rgba(17, 24, 33, .12);
+  background: #f7f6f2;
+  color: var(--fg-2);
+  scroll-margin-top: 72px;
+}
+#progress-motion .pm-experiment {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: clamp(24px, 3vw, 42px);
+  padding: clamp(18px, 2.3vw, 28px);
+  border: 1px solid var(--pm-line);
+  border-radius: var(--radius-lg, 20px);
+  background: rgba(255, 255, 255, .72);
+  box-shadow: 0 22px 55px -38px rgba(17, 24, 33, .22);
+}
+#progress-motion figure { margin: 0; min-width: 0; }
+#progress-motion .pm-image-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+#progress-motion .pm-observation { overflow: hidden; border: 1px solid var(--pm-line); border-radius: 10px; background: #eef0f1; }
+#progress-motion .pm-observation figcaption {
+  display: flex;
+  align-items: center;
+  min-height: 54px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--pm-line);
+  background: #fff;
+  color: var(--fg);
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+#progress-motion .pm-outcome { border-color: #bed1ee; }
+#progress-motion .pm-outcome figcaption { background: #edf3fd; color: #234d86; }
+#progress-motion .pm-observation img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 6; object-fit: contain; }
+#progress-motion .pm-outcome-image { position: relative; }
+#progress-motion .pm-motion-overlay { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+#progress-motion #pm-motion-arrow {
+  fill: var(--pm-blue);
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+#progress-motion .pm-control { margin-top: 24px; }
+#progress-motion .pm-control-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+#progress-motion .pm-control-heading label { color: var(--fg); font-size: 1rem; font-weight: 500; }
+#progress-motion .pm-control-heading output { color: var(--pm-blue); font: 500 1.25rem var(--mono); }
+#progress-motion input[type="range"] { display: block; width: calc(100% - 36px); height: 6px; margin: 0 18px; appearance: none; border-radius: 6px; background: #dce5f3; accent-color: var(--pm-blue); cursor: pointer; }
+#progress-motion input[type="range"]::-webkit-slider-thumb { appearance: none; width: 19px; height: 19px; border: 3px solid #fff; border-radius: 50%; background: var(--pm-blue); box-shadow: 0 0 0 1px #aec0dc; }
+#progress-motion input[type="range"]::-moz-range-thumb { width: 13px; height: 13px; border: 3px solid #fff; border-radius: 50%; background: var(--pm-blue); box-shadow: 0 0 0 1px #aec0dc; }
+#progress-motion .pm-ticks { display: flex; justify-content: space-between; gap: 4px; margin-top: 9px; }
+#progress-motion .pm-ticks button { min-width: 42px; min-height: 42px; padding: 6px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: var(--pm-muted); font: 400 .875rem var(--mono); cursor: pointer; transition: background .18s, color .18s; }
+#progress-motion .pm-ticks button:hover { color: var(--pm-blue); background: #edf3fd; }
+#progress-motion .pm-ticks button[aria-pressed="true"] { border-color: #bed1ee; background: #eaf2ff; color: #234d86; font-weight: 500; }
+#progress-motion button:focus-visible, #progress-motion input:focus-visible { outline: 3px solid #92b6ef; outline-offset: 4px; }
+#progress-motion .pm-control > p { margin: 15px 0 0; color: var(--pm-muted); font-size: .875rem; line-height: 1.6; }
+#progress-motion .pm-chart-panel { display: flex; flex-direction: column; padding: 2px 0 0; }
+#progress-motion .pm-chart-panel > figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; color: var(--fg); font-size: 1rem; font-weight: 500; line-height: 1.5; }
+#progress-motion .pm-chart-subtitle { color: var(--pm-muted); font-size: .875rem; font-weight: 400; }
+#progress-motion .pm-result { display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px; margin: 20px 0 4px; }
+#progress-motion .pm-result strong { color: var(--pm-blue); font: 400 clamp(1.75rem, 2.4vw, 2.25rem) var(--mono); letter-spacing: -.04em; }
+#progress-motion .pm-result strong span { font-size: .875rem; letter-spacing: normal; }
+#progress-motion #pm-direction { color: var(--fg-2); font-size: .875rem; }
+#progress-motion .pm-chart { display: block; width: 100%; height: auto; overflow: visible; margin: auto 0; }
+#progress-motion .pm-grid-line { stroke: #e5e8ed; stroke-width: 1; }
+#progress-motion .pm-zero-line { stroke: #8f9aab; stroke-width: 1.4; }
+#progress-motion .pm-axis-title { fill: #68717a; font-family: inherit; font-size: 14px; }
+#progress-motion .pm-axis-tick { fill: #79818b; font: 13px var(--mono); }
+#progress-motion .pm-bar { fill: var(--pm-blue); fill-opacity: .25; transition: fill-opacity .18s; }
+#progress-motion .pm-bar.is-selected { fill-opacity: 1; }
+#progress-motion .pm-bar-value { fill: #68717a; font: 12px var(--mono); transition: fill .18s; }
+#progress-motion .pm-bar-value.is-selected, #progress-motion .pm-axis-tick.is-selected { fill: var(--pm-blue); font-weight: 500; }
+#progress-motion .pm-chart-note { margin: 16px 0 0; color: var(--pm-muted); font-size: .875rem; line-height: 1.6; }
+@media (max-width: 900px) {
+  #progress-motion .pm-experiment { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  #progress-motion .pm-chart-panel { border-top: 1px solid var(--pm-line); padding-top: 26px; }
+  #progress-motion .pm-chart { max-width: 540px; margin: 12px auto 0; }
+}
+@media (max-width: 600px) {
+  #progress-motion .pm-experiment { padding: 16px; border-radius: 14px; }
+  #progress-motion .pm-image-pair { gap: 10px; }
+  #progress-motion .pm-observation figcaption { min-height: 64px; padding: 8px; font-size: .875rem; }
+  #progress-motion .pm-control { margin-top: 20px; }
+  #progress-motion .pm-ticks button { min-width: 36px; padding: 5px 3px; }
+  #progress-motion .pm-chart-panel > figcaption { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #progress-motion *, #progress-motion *::before, #progress-motion *::after { transition-duration: .01ms !important; }
+}
