@@ -14,7 +14,7 @@
     $('play-button').disabled = true;
     return;
   }
-  let activeTaskIndex = Math.max(0, taskCatalog.findIndex(task => task.id === 'cover_blocks_hard'));
+  let activeTaskIndex = 0;
   let data = taskCatalog[activeTaskIndex].episode;
   const plan = $('plan-video');
   const execution = $('execution-video');
